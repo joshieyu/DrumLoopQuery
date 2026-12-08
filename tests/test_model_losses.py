@@ -1,4 +1,4 @@
-"""Positives and the SupCon loss (src/models/losses.py)."""
+"""Positives, the SupCon loss and the E7 triplet loss (src/models/losses.py)."""
 
 import dataclasses
 import math
@@ -9,7 +9,7 @@ torch = pytest.importorskip("torch")  # part of the optional "model" extra
 
 from src.models.config import load_model_config  # noqa: E402
 from src.models.encoder import RhythmEncoder, kind_ids  # noqa: E402
-from src.models.losses import positive_mask, supcon_loss  # noqa: E402
+from src.models.losses import positive_mask, supcon_loss, triplet_loss  # noqa: E402
 from src.music.spec import load_spec  # noqa: E402
 
 SPEC = load_spec()
@@ -77,6 +77,43 @@ def test_supcon_needs_a_positive_somewhere():
     emb = torch.eye(3)
     with pytest.raises(ValueError, match="no clip in the batch has a positive"):
         supcon_loss(emb, torch.zeros(3, 3, dtype=torch.bool), 0.1)
+
+
+# --------------------------------------------------------------------------- triplet (E7)
+
+
+def test_triplet_matches_a_hand_computation():
+    # Anchors 0 and 1 are a pair; 2 and 3 are a pair. Cosine distance d = 1 - cos.
+    emb = torch.nn.functional.normalize(
+        torch.tensor([[1.0, 0.0], [0.8, 0.6], [0.6, 0.8], [0.0, 1.0]]), dim=1
+    )
+    labels = ["A", "A", "B", "B"]
+    pos = positive_mask(labels, labels, ["library"] * 4, SPEC)
+    d = (1 - emb @ emb.T).tolist()
+    m = 0.2
+    expected = [
+        max(0.0, d[0][1] - min(d[0][2], d[0][3]) + m),
+        max(0.0, d[1][0] - min(d[1][2], d[1][3]) + m),
+        max(0.0, d[2][3] - min(d[2][0], d[2][1]) + m),
+        max(0.0, d[3][2] - min(d[3][0], d[3][1]) + m),
+    ]
+    assert triplet_loss(emb, pos, m).item() == pytest.approx(sum(expected) / 4, rel=1e-5)
+
+
+def test_triplet_prefers_clustered_embeddings():
+    labels = ["A", "A", "B", "B", "C", "C"]
+    pos = positive_mask(labels, labels, ["library"] * 6, SPEC)
+    clustered = torch.eye(3).repeat_interleave(2, dim=0)  # each pair identical
+    scrambled = torch.eye(3)[[0, 1, 2, 0, 1, 2]]  # each pair orthogonal
+    assert triplet_loss(clustered, pos, 0.2).item() == pytest.approx(0.0)
+    assert triplet_loss(scrambled, pos, 0.2) > 1.0
+
+
+def test_triplet_needs_a_positive_and_a_negative():
+    with pytest.raises(ValueError, match="both a positive and a negative"):
+        triplet_loss(torch.eye(3), torch.zeros(3, 3, dtype=torch.bool), 0.2)
+    with pytest.raises(ValueError, match="margin"):
+        triplet_loss(torch.eye(3), torch.ones(3, 3, dtype=torch.bool), -0.1)
 
 
 @pytest.mark.parametrize("seed", [0, 6])  # 6 collapsed before the encoder's init fixes

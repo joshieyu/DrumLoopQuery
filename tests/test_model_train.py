@@ -204,6 +204,25 @@ def test_library_kits_falls_back_when_none_are_held_out():
     assert library_kits(HELD_OUT, "a, b") == ["a", "b"]
 
 
+def test_training_with_the_e7_triplet_loss(dataset, tmp_path):
+    cfg = small_cfg(1)
+    cfg = dataclasses.replace(cfg, loss=dataclasses.replace(cfg.loss, name="triplet"))
+    run = tmp_path / "run"
+    train(
+        cfg=cfg,
+        spec=HELD_OUT,
+        clips=clips_of(dataset),
+        front_end="r1",
+        out_dir=run,
+        device=CPU,
+        cache_root=tmp_path / "r1",
+        **QUIET,
+    )
+    _, saved_cfg, _, _ = load_run(run, "last")
+    assert saved_cfg.loss.name == "triplet"
+    assert np.isfinite(pd.read_csv(run / "log.csv").train_loss).all()
+
+
 def test_reloaded_model_matches_and_curves_plot(dataset, tmp_path):
     clips = clips_of(dataset)
     run = tmp_path / "run"
