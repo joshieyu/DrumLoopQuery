@@ -10,8 +10,7 @@ Embeds the split's library loops and queries, writes
 results/embeddings/<system>_<testset>.npz (README §12), and scores it with
 src.eval.evaluate's evaluate() and summarize(), D's single scoring code. Results go to
 results/eval/<system>_<testset>/ (summary.json, per_query.csv), the layout D's command
-line uses. (D's command line itself currently crashes on startup: evaluate.py has no
-module docstring for argparse. Calling its functions directly avoids that.)
+line uses.
 
 The library is the split's loops on the kits the music spec holds out for testing
 (--library-kits test, the default), so scoring never uses a kit the model trained on.

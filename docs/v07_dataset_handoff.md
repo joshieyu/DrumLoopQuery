@@ -131,8 +131,7 @@ Under `data/datasets/v07/`:
 Every generated query is checked for non-overlapping vocal intervals before
 noise is added. White noise can still be audible between vocal hits. The
 automated checks establish technical compatibility, not musical realism.
-Joshua's final go/no-go listen is required before calling this the musical data
-freeze. No automatic commit, push, or message to teammates is performed.
+Joshua approved the data by ear on 2026-11-12, which froze the musical data. No automatic commit, push, or message to teammates is performed.
 
 This completes the full synthetic beatbox/library handoff. Real team recordings,
 tap-query coverage, enrollment/few-shot experiments, and later musical revisions
