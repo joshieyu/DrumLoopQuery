@@ -45,6 +45,13 @@ keys (`relevance*.json`).
    and `src.eval.compare` runs the paired tests. The baselines are in `src/eval/`.
 4. **Error analysis.** `tools.loop_twins` gives the near-twin table (report Table 3), and
    `src.eval.top1_errors` gives the wrong-first-result breakdown.
+5. **Inference.** Search the library with your own two-bar recording using a trained
+   model; it prints the closest loops by cosine similarity
+   ([docs/model.md](docs/model.md#reproduce-the-results), step 5):
+
+   ```bash
+   .venv/bin/python -m src.models.search --run results/runs/r1_v07 --audio my_beatbox.wav --top 10
+   ```
 
 ## Data and licenses
 
