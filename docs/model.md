@@ -46,6 +46,7 @@ only change for experiment E7 is the loss, in
 | `src/models/losses.py` | Which pairs count as the same rhythm; SupCon; the E7 batch-hard triplet loss |
 | `src/models/train.py` | Training, per-epoch validation, checkpoints (`results/runs/<name>/`) |
 | `src/models/embed.py` | Embeds a test set, writes D's `.npz` file, scores it with D's code |
+| `src/models/search.py` | Inference: searches the library with your own recording |
 | `src/models/export.py` | Writes and checks the `.npz` embedding files (README §12 format) |
 | `src/models/plot_curves.py`, `plot_frontends.py`, `plot_inputs.py` | The figures in the talk and the paper |
 | `src/models/practice.py` | Small practice dataset used before the real data existed |
@@ -87,6 +88,12 @@ cuda, mps or cpu automatically):
 
 Add `--max-patterns 300 --epochs 5` for a quick check of new data (about a minute).
 
+Trained checkpoints are not in the repository (the team keeps model files out of git).
+These commands recreate them: each run writes `results/runs/<name>/` with `best.pt` (the
+epoch kept), `last.pt`, `log.csv` (loss and validation metrics per epoch) and `run.json`
+(the exact settings, data, kits and speakers used). Everything is seeded (`training.seed:
+0`, and B's data build uses seed 0), so a rerun on the same machine repeats the run.
+
 **4. Embed and score.** Fake beatboxes (test split, held-out kits):
 
 ```bash
@@ -115,7 +122,21 @@ files, which gives the same values:
     --query-manifest manifests/query_manifest.csv --out results/eval/official_r1_v07_synth
 ```
 
-**5. Figures:**
+**5. Search with your own recording (inference).** Beatbox two bars (ideally with a short
+lead-in, like the team's click takes) and search the test library with a trained run:
+
+```bash
+.venv/bin/python -m src.models.search --run results/runs/r1_v07 \
+    --audio my_beatbox.wav --top 10
+```
+
+It prints the closest loops with their cosine similarity, pattern ID and kit; `--out
+ranking.csv` saves them, and `--kits all` searches every kit. On one of the team's real
+takes (`team_A_61ed52b63d5d21c8_click_2.wav`) R1 puts the right loop second out of 1,786;
+first is two bars earlier in the same groove. A search takes a few seconds once the
+library's features are cached.
+
+**6. Figures:**
 
 ```bash
 .venv/bin/python -m src.models.plot_curves results/runs/r1_v07 results/runs/r3_v07 \
@@ -127,7 +148,7 @@ files, which gives the same values:
     --out results/figures/c_frontends.pdf
 ```
 
-**6. Tests** (about 10 seconds; no audio or GPU needed):
+**7. Tests** (about 10 seconds; no audio or GPU needed):
 
 ```bash
 .venv/bin/pytest tests/test_model_*.py
