@@ -24,6 +24,10 @@ dev = ["pytest>=8", "ruff>=0.6"]
 handoff = ["scipy>=1.13,<2"]
 # Member C's model code (src/models). Install with: pip install -e ".[dev,model]"
 model = ["torch>=2.5,<3", "scipy>=1.13,<2"]
+# The CLAP baseline (src/eval/clap_baseline.py). transformers downloads the pretrained
+# laion/clap-htsat-unfused model from Hugging Face on first use.
+# Install with: pip install -e ".[dev,model,baselines]"
+baselines = ["torch>=2.5,<3", "scipy>=1.13,<2", "transformers>=4.40,<6"]
 
 [tool.setuptools.packages.find]
 include = ["src*", "tools*"]
