@@ -1,7 +1,7 @@
 # Music Spec
 
 **Owner:** Member A, music lead (Joshua Yu)
-**Status:** v0.7 (2026-11-11), matching `config/music_spec.yaml` version 0.7. §1–7 decided except the kit list, swing drift, mic coloration, and tap sounds. §5–7 values are provisional until the §9 listening checks.
+**Status:** v0.7 (2026-11-11), matching `config/music_spec.yaml` version 0.7. Final for the report (2026-12-08): A approved the v0.7 build by ear on 2026-11-12. Swing drift, mic coloration and tap sounds were never decided: the first two stayed off, and tap queries were not evaluated.
 
 ## How to use this document
 
@@ -193,13 +193,13 @@ After the first version works, compare these rules against how the drummers in T
 
 ## 9. Listening sign-off checklist (before the week 3 freeze)
 
-- [ ] 20 random loops from each kit: hits sound natural, hats audible, no clipping or wrong articulations
+- [x] 20 random loops from each kit: hits sound natural, hats audible, no clipping or wrong articulations (2026-11-10: all 7 kits, no wrong articulations)
 - [ ] 20 random loop cuts: every loop starts on a downbeat, no fills or count-ins
-- [ ] 20 fake beatbox recordings next to real AVP improvisations: similar feel and sloppiness
-- [ ] 10 fake tap recordings: believable
+- [x] 20 fake beatbox recordings next to real AVP improvisations: similar feel and sloppiness (2026-11-12: 33 pairs covering all 28 AVP participants and all 7 kits)
+- [ ] 10 fake tap recordings: believable (not done: tap queries were not evaluated)
 - [ ] 10 random pairs from the answer key: the matched loops really are "the same rhythm"
 
-**Signed off by A on:** YYYY-MM-DD
+**Signed off by A on:** 2026-11-12 (the v0.7 data freeze; see the change log)
 
 ---
 
@@ -217,3 +217,4 @@ After the first version works, compare these rules against how the drummers in T
 | 2026-11-16 | Decided for Round 2 (§8): 10 beats each with the click, 2 of them shared; the beat-selection rules in §8; the list is `manifests/recording_beats_round2.csv`. No YAML change: the YAML has no recording keys | Real-query session for the talk (presentation plan); the test split has only 3 playable swung performances | |
 | 2026-11-17 | Added `pattern_types` to the YAML (§8): the Round 2 feel and density rules as keys (straight: triplet share ≤ 0.20; swung: ≥ 0.70; loose share ≤ 0.50; sparse: < 23 sounds; busy: ≥ 30). Version stays 0.7: analysis only, so the loops, queries and answer key don't change | Dylan's results slide breaks MRR down by pattern type (`tools/pattern_types.py`) | |
 | 2026-11-18 | Round 2 (§8): dropped the Purdie shuffle from every member's list as unreasonable to beatbox. Now 9 beats each, 2 of them swung; 36 beats over 30 loops (17 sparse, 5 medium, 8 busy). When a beat has more than one usable click take, the latest is used. Latency is measured with the headphones plugged in and an earcup held to the mic. No YAML change | The Purdie shuffle is too complex, and nothing lands on the downbeat to hold onto; neither A nor B could beatbox it. Unplugging the headphones to measure switched Chrome's output device, and readings jumped between about 50 and 80 ms. The click leaking into A's takes showed a steady 85–87 ms during the session (88.6 ms used), so A's takes are cut within 2–4 ms | |
+| 2026-12-08 | Spec final for the report: status, sign-off date and checklist filled in from this log. No rule changes | Final submission | Team |

@@ -5,13 +5,13 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from src.music.spec import MusicSpec, load_spec
 
 from src.eval.audio_io import load_mono, resolve
 from src.eval.evaluate import EvalError
 from src.eval.onset_baseline import loop_beats
 from src.eval.relevance import read_manifest
 from src.eval.ttd_prep import LEFT_PITCHES, read_notes
+from src.music.spec import MusicSpec, load_spec
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_AUDIO_DIR = REPO_ROOT / "data/datasets/taptamdrum/audio"

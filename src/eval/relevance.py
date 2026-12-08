@@ -47,6 +47,7 @@ QUERY_COLUMNS = (
 
 ## reading
 
+
 def read_manifest(path: str | Path, required: tuple[str, ...]) -> pd.DataFrame:
     """Read a manifest as text. Only an empty cell is null; whitespace is stripped."""
     frame = pd.read_csv(path, dtype=str, keep_default_na=False, na_values=[""])
@@ -92,6 +93,7 @@ def _check_queries(queries: pd.DataFrame) -> None:
 
 
 ## Building the answer key
+
 
 def build_relevance(
     library: pd.DataFrame,
@@ -196,7 +198,6 @@ def write_relevance(relevance: dict[str, list[str]], path: str | Path) -> None:
     ]
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text("{\n" + ",\n".join(lines) + "\n}\n" if lines else "{}\n")
-
 
 
 ## Command-line interface

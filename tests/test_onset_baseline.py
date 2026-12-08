@@ -5,7 +5,6 @@ import json
 import numpy as np
 import pandas as pd
 import pytest
-from src.music.spec import load_spec
 
 from src.eval.evaluate import EvalError, evaluate, load_relevance
 from src.eval.onset_baseline import (
@@ -19,6 +18,7 @@ from src.eval.onset_baseline import (
     onset_bands,
 )
 from src.eval.pool import load_pool
+from src.music.spec import load_spec
 
 sf = pytest.importorskip("soundfile")
 pytest.importorskip("scipy")

@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import pandas as pd
 import pytest
-from src.music.spec import load_spec
 
 from src.eval.evaluate import EvalError
 from src.eval.ttd_prep import (
@@ -14,6 +13,7 @@ from src.eval.ttd_prep import (
     parse_source_folder,
     query_rows,
 )
+from src.music.spec import load_spec
 
 pretty_midi = pytest.importorskip("pretty_midi")
 

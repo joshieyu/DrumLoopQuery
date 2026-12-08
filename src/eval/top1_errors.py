@@ -8,7 +8,13 @@ import numpy as np
 import pandas as pd
 
 from src.eval.compare import parse_systems
-from src.eval.evaluate import EvalError, load_relevance, load_system, rank_relevant, relevant_indices
+from src.eval.evaluate import (
+    EvalError,
+    load_relevance,
+    load_system,
+    rank_relevant,
+    relevant_indices,
+)
 from src.eval.relevance import read_manifest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -68,7 +74,9 @@ def wrong_first_results(
                 "wrong_clip_row": wrong,
                 "same_performance": bool(performance[wrong] == performance[right]),
                 ## how often a random wrong clip would share the performance, for comparison
-                "chance_same_performance": float(np.mean(performance[others] == performance[right])),
+                "chance_same_performance": float(
+                    np.mean(performance[others] == performance[right])
+                ),
                 "distance_exact": exact,
                 "distance_tolerant": tolerant,
             }

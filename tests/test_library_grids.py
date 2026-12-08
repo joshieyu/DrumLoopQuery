@@ -3,11 +3,11 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 import pytest
-from src.music.rhythm import Grid, pattern_id
-from src.music.spec import load_spec
 
 from src.eval.evaluate import EvalError
 from src.eval.library_grids import clip_notes, source_grids
+from src.music.rhythm import Grid, pattern_id
+from src.music.spec import load_spec
 
 pretty_midi = pytest.importorskip("pretty_midi")
 

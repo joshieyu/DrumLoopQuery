@@ -5,7 +5,6 @@ import json
 import numpy as np
 import pandas as pd
 import pytest
-from src.music.spec import load_spec
 
 from src.eval.evaluate import EvalError
 from src.eval.pool import load_pool
@@ -18,6 +17,7 @@ from src.eval.ttd_render import (
     render_all,
     render_tap,
 )
+from src.music.spec import load_spec
 
 sf = pytest.importorskip("soundfile")
 pretty_midi = pytest.importorskip("pretty_midi")

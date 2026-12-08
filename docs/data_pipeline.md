@@ -3,7 +3,7 @@
 **Full synthetic handoff:** see [v0.7 dataset guide](v07_dataset_handoff.md).
 The full build contains 40,536 drum clips and 17,286 synthetic queries across
 the seven assigned kits. C's loader/features passed on all 57,822 files.
-Joshua's final listening approval remains pending.
+Joshua approved the build by ear on 2026-11-12 (see the music spec change log).
 
 **Small listening checkpoint:** see [v0.7 vocal rules and review guide](v07_checkpoint.md).
 The speed limit and no-overlap rule supersede the historical behavior below.

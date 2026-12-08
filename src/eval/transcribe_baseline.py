@@ -8,7 +8,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from src.music.spec import MusicSpec, load_spec
 
 from src.eval.audio_io import load_mono, missing_files
 from src.eval.evaluate import EvalError, load_relevance
@@ -23,6 +22,7 @@ from src.eval.library_grids import GRID_COLUMNS, source_grids
 from src.eval.onset_baseline import ANALYSIS_RATE, HOP, lead_in_seconds, loop_beats, onset_bands
 from src.eval.pool import Pool, load_pool
 from src.eval.relevance import read_manifest
+from src.music.spec import MusicSpec, load_spec
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 B3_DIR = REPO_ROOT / "results/b3"

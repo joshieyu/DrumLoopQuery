@@ -40,7 +40,7 @@ ending fade; clips limited by the peak ceiling can have lower RMS.
 The full build on 2026-11-12 passed C's pinned loader and R1 extraction for all
 57,822 files, with a relevant library target for every one of the 17,286 queries.
 The complete manifests are published locally in `manifests/`. Technical checks
-passed; Joshua's final listening approval remains pending.
+passed; Joshua approved the build by ear on 2026-11-12 (see the music spec change log).
 
 The test suite passed with 287 tests and 2 skips. A separate all-kit smoke build
 passed C's loader on 36 files. Two independent seeded smoke builds produced

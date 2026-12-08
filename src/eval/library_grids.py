@@ -5,12 +5,12 @@ from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
-from src.music.rhythm import Note, clip_grid, pattern_id
-from src.music.spec import MusicSpec
 
 from src.eval.audio_io import resolve
 from src.eval.evaluate import EvalError
 from src.eval.ttd_prep import read_notes
+from src.music.rhythm import Note, clip_grid, pattern_id
+from src.music.spec import MusicSpec
 
 ## hits this far outside the loop are passed to clip_grid, as its documentation asks, so a flam
 ## over a bar line merges the same way in both neighbouring clips

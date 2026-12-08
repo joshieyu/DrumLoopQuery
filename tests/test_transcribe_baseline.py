@@ -3,8 +3,6 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 import pytest
-from src.music.rhythm import Grid, pattern_id
-from src.music.spec import load_spec
 
 from src.eval.evaluate import EvalError, evaluate
 from src.eval.hit_classifier import (
@@ -27,6 +25,8 @@ from src.eval.transcribe_baseline import (
     tolerant_f1,
     tune,
 )
+from src.music.rhythm import Grid, pattern_id
+from src.music.spec import load_spec
 
 sf = pytest.importorskip("soundfile")
 pytest.importorskip("scipy")

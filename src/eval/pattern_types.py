@@ -130,7 +130,9 @@ def main() -> None:
         description="MRR by rhythm type: straight vs swung, sparse vs busy."
     )
     parser.add_argument("--system", action="append", required=True, metavar="NAME=PATH")
-    parser.add_argument("--library", type=Path, default=REPO_ROOT / "manifests/library_manifest.csv")
+    parser.add_argument(
+        "--library", type=Path, default=REPO_ROOT / "manifests/library_manifest.csv"
+    )
     parser.add_argument(
         "--query-manifest", type=Path, default=REPO_ROOT / "manifests/query_manifest.csv"
     )
@@ -169,7 +171,9 @@ def main() -> None:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     patterns.to_csv(args.out.with_name("pattern_features.csv"), index=False)
     scores.to_csv(args.out.with_name("pattern_types.csv"), index=False)
-    counts = patterns.groupby(["feel"]).size().to_dict() | patterns.groupby("density").size().to_dict()
+    counts = (
+        patterns.groupby(["feel"]).size().to_dict() | patterns.groupby("density").size().to_dict()
+    )
     print(f"{len(patterns)} rhythms: {counts}")
     print(
         f"swung = at least {SWING_SHARE:.0%} of on-grid hits on triplet positions; "

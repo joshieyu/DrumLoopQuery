@@ -4,7 +4,7 @@ Few-shot retrieval of drum loops from beatboxed and tapped queries.
 
 This README is the team's single source of truth for **what we are building, why, who owns what, and how our pieces fit together**. The proposal itself is `main.tex`; references are in `references.bib`. All musical decisions live in `music_spec.md`, owned by the music lead (Member A).
 
-> **Status:** Proposal draft. Update the "Decisions log" at the bottom whenever we change scope.
+> **Status:** Final (2026-12-08). This was the team plan; what we built and found is in the final report. The decisions log at the bottom records what changed.
 
 ---
 
@@ -222,7 +222,7 @@ B3 is the most important comparison in the project. Build it carefully, not as a
 
 Each role has an early job and a late job, so nobody is stuck waiting at the start or idle at the end.
 
-### Member A: music lead (`[Member A Name]`)
+### Member A: music lead (Joshua Yu)
 
 A makes every musical decision in the project and checks the results by ear. That includes how drum parts are grouped, what counts as "the same rhythm," which drum kits we use, how real people simplify beats when they beatbox or tap, and what realistic sloppiness sounds like. A writes these down as clear rules so B can code them without needing any music background.
 
@@ -234,7 +234,7 @@ A makes every musical decision in the project and checks the results by ear. Tha
 - **Proposal:** Section 1 (Problem and Motivation) and the Datasets part of Section 4.
 - **Report:** the Data section's musical design, and the mistake analysis in Results.
 
-### Member B: data pipeline (`[Member B Name]`)
+### Member B: data pipeline (Junior Chaj-Mejia)
 
 B writes the code that turns A's rules into the actual data. B builds the loop library by cutting the drum recordings into loops, rendering them through the chosen kits, and splitting them into training and test sets. B also builds the generator that makes fake beatbox and tap recordings, with the sloppiness settings as adjustable knobs. No music experience is needed: every musical choice comes from the spec, and A checks the output by ear.
 
@@ -245,7 +245,7 @@ B writes the code that turns A's rules into the actual data. B builds the loop l
 - **Proposal:** Section 6 (Feasibility and Fallback).
 - **Report:** how the data and searches were built, the new-user results, and a **final editing pass so the report reads in one voice**.
 
-### Member C: builds and trains the AI model (`[Member C Name]`)
+### Member C: builds and trains the AI model (Anika Nayak)
 
 C writes the neural network that listens to a recording and summarizes its rhythm, so that a beatbox and a drum loop playing the same beat get similar summaries. C trains it on B's data and tries a few different ways of feeding the audio in to see which works best. *This role needs the most hands-on machine learning experience, so give it to whoever is most comfortable training models in PyTorch.* No music experience needed.
 
@@ -256,7 +256,7 @@ C writes the neural network that listens to a recording and summarizes its rhyth
 - **Proposal:** Sections 3 (Proposed Method, including Figure 1) and 5 (Novelty).
 - **Report:** the Method section and the model-comparison results.
 
-### Member D: judges how well everything works (`[Member D Name]`)
+### Member D: judges how well everything works (Dylan Palmer)
 
 D writes the scoring code that measures how often the right loop shows up at or near the top of the results. D builds the answer key (which loops count as a match for each search) directly from the rules in the spec, and prepares the TapTamDrum tapping recordings as an extra test set. D also builds the simpler systems we compare against, including an older-style method that identifies each individual drum hit first and then looks up a match. D runs every system through the same scoring so the comparison is fair, tests how each one holds up when the recordings get messier, and makes the final results tables. No music experience needed.
 
@@ -420,12 +420,14 @@ A leads the sessions and makes the musical calls. B handles the files. Everyone 
 
 **Open (decide by M1):**
 
-- [ ] Who takes each role (A is our musician; C should be the strongest PyTorch person)
-- [ ] Musical decisions (kits, drum grouping, toms, ghost notes, beatbox rules): tracked in `music_spec.md`, decided by A
-- [ ] Clip length: 2 bars, or 1 bar if dedup leaves too few patterns?
-- [ ] GPU source (lab machine, university cluster, Colab)
+- [x] Who takes each role: A Joshua Yu, B Junior Chaj-Mejia, C Anika Nayak, D Dylan Palmer
+- [x] Musical decisions (kits, drum grouping, toms, ghost notes, beatbox rules): `music_spec.md` v0.7, decided by A
+- [x] Clip length: 2 bars (8,626 distinct grids in 8,643 loops, so dedup was not a problem)
+- [x] GPU source: a laptop GPU (Apple M5, PyTorch MPS), about 35 minutes per model
 
 **Log** (date — decision — who):
 
-- YYYY-MM-DD — Chose drum-loop retrieval over the synth-patch project — team
-- YYYY-MM-DD — …
+- 2026-09-28 — Chose drum-loop retrieval over the synth-patch project (proposal) — team
+- 2026-11-09 — v0 data: GMD only, 7 acoustic kits, recorded tempo only (`music_spec.md` change log) — A, B
+- 2026-11-18 — Real queries: one round of 9 beats per person with the click; two members recorded (14 usable takes) — A, B
+- 2026-12-08 — Final report scope: front-ends R1 and R3, loss ablation (E7), robustness bins (E5), error analysis (E8). Not done: R2, R4/MERT, real-query fine-tuning (E3), enrollment (E4), tap queries with real knocks — team
