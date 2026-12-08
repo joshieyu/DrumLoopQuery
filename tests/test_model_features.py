@@ -1,6 +1,7 @@
 """Model config and audio front-ends (src/models/config.py, src/models/features.py)."""
 
 import copy
+import dataclasses
 
 import numpy as np
 import pytest
@@ -13,6 +14,8 @@ import soundfile as sf  # noqa: E402
 from src.models.config import (  # noqa: E402
     DEFAULT_PATH,
     ModelConfigError,
+    config_from_dict,
+    config_to_dict,
     load_model_config,
     parse_model_config,
 )
@@ -54,6 +57,18 @@ def _raw():
     return yaml.safe_load(DEFAULT_PATH.read_text())
 
 
+def test_e7_config_changes_only_the_loss():
+    e7 = load_model_config(DEFAULT_PATH.with_name("e7_triplet.yaml"))
+    assert (e7.loss.name, e7.loss.margin) == ("triplet", 0.2)
+    assert dataclasses.replace(e7, loss=CFG.loss, path=CFG.path) == CFG
+
+
+def test_checkpoints_saved_before_the_margin_still_load():
+    saved = config_to_dict(CFG)
+    del saved["loss"]["margin"]  # what an older run.json / checkpoint holds
+    assert config_from_dict(saved).loss.margin == 0.2
+
+
 @pytest.mark.parametrize(
     "edit, message",
     [
@@ -63,6 +78,7 @@ def _raw():
         (lambda r: r["features"]["r1"].update(band_edges_hz=[5000, 200]), "increasing"),
         (lambda r: r["features"]["r1"].update(band_edges_hz=[200, 20000]), "Nyquist"),
         (lambda r: r["loss"].update(name="hinge"), "loss.name"),
+        (lambda r: r["loss"].update(margin=-0.1), "loss.margin"),
         (lambda r: r["training"].update(min_query_views=5), "min_query_views"),
         (lambda r: r["audio"].update(sample_rate="fast"), "integer"),
     ],

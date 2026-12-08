@@ -26,7 +26,8 @@ import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_PATH = REPO_ROOT / "config" / "models" / "base.yaml"
-LOSSES = ("supcon",)
+LOSSES = ("supcon", "triplet")  # triplet: the README's E7 ablation
+DEFAULT_MARGIN = 0.2  # triplet margin in cosine distance, when a config doesn't set one
 
 
 class ModelConfigError(ValueError):
@@ -77,8 +78,9 @@ class EncoderConfig:
 
 @dataclass(frozen=True)
 class LossConfig:
-    name: str
-    temperature: float
+    name: str  # one of LOSSES
+    temperature: float  # SupCon
+    margin: float = DEFAULT_MARGIN  # triplet; older checkpoints don't store it
 
 
 @dataclass(frozen=True)
@@ -196,11 +198,16 @@ def parse_model_config(raw: Any, path: Path = DEFAULT_PATH) -> ModelConfig:
     if encoder.dropout >= 1:
         raise ModelConfigError("encoder.dropout must be below 1")
 
-    lo_ = _keys(top["loss"], ["name", "temperature"], "loss")
+    loss_keys = ["name", "temperature"]
+    if isinstance(top["loss"], dict) and "margin" in top["loss"]:
+        loss_keys.append("margin")  # optional: only the triplet loss uses it
+    lo_ = _keys(top["loss"], loss_keys, "loss")
     if lo_["name"] not in LOSSES:
         raise ModelConfigError(f"loss.name must be one of {LOSSES}, got {lo_['name']!r}")
     loss = LossConfig(
-        name=lo_["name"], temperature=_num(lo_["temperature"], "loss.temperature", lo=1e-6)
+        name=lo_["name"],
+        temperature=_num(lo_["temperature"], "loss.temperature", lo=1e-6),
+        margin=_num(lo_.get("margin", DEFAULT_MARGIN), "loss.margin", lo=0),
     )
 
     t = _keys(

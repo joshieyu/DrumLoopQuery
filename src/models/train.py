@@ -4,9 +4,11 @@
         --library data/practice/manifests/library_manifest.csv \
         --queries data/practice/manifests/query_manifest.csv
 
-Trains on the train split with SupCon (batches of training.batch_patterns patterns x
-training.views_per_pattern versions, at least training.min_query_views of them
-queries), AdamW, and a cosine learning-rate decay. After every epoch it checks
+Trains on the train split with the config's loss, SupCon by default (batches of
+training.batch_patterns patterns x training.views_per_pattern versions, at least
+training.min_query_views of them queries), AdamW, and a cosine learning-rate decay.
+Experiment E7 swaps in the batch-hard triplet loss with --config
+config/models/e7_triplet.yaml; everything else stays the same. After every epoch it checks
 retrieval on the validation split (validation queries against the validation library)
 with D's metric functions.
 
@@ -60,7 +62,7 @@ from src.models.encoder import (
     pad_features,
 )
 from src.models.features import feature_dim
-from src.models.losses import positive_mask, supcon_loss
+from src.models.losses import positive_mask, supcon_loss, triplet_loss
 from src.music.spec import MusicSpec, load_spec
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -174,7 +176,10 @@ def train(
                 list(batch.pattern_id), list(batch.dualized_pattern_id), list(batch.kind), spec
             )
             emb = model(x.to(device), lengths.to(device), kind_ids(list(batch.kind)).to(device))
-            loss = supcon_loss(emb, pos.to(device), cfg.loss.temperature)
+            if cfg.loss.name == "triplet":
+                loss = triplet_loss(emb, pos.to(device), cfg.loss.margin)
+            else:
+                loss = supcon_loss(emb, pos.to(device), cfg.loss.temperature)
             opt.zero_grad()
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), t.max_grad_norm)
