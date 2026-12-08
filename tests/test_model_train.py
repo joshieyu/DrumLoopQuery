@@ -23,6 +23,7 @@ from src.models.export import write_embeddings  # noqa: E402
 from src.models.plot_curves import plot_runs  # noqa: E402
 from src.models.plot_frontends import load_mrr, plot_frontends  # noqa: E402
 from src.models.plot_inputs import beat_times, plot_inputs  # noqa: E402
+from src.models.search import search  # noqa: E402
 from src.models.train import train, training_sets  # noqa: E402
 from src.music.spec import load_spec  # noqa: E402
 
@@ -221,6 +222,39 @@ def test_training_with_the_e7_triplet_loss(dataset, tmp_path):
     _, saved_cfg, _, _ = load_run(run, "last")
     assert saved_cfg.loss.name == "triplet"
     assert np.isfinite(pd.read_csv(run / "log.csv").train_loss).all()
+
+
+def test_search_finds_a_loop_from_its_own_audio(dataset, tmp_path):
+    run = tmp_path / "run"
+    train(
+        cfg=small_cfg(1),
+        spec=HELD_OUT,
+        clips=clips_of(dataset),
+        front_end="r1",
+        out_dir=run,
+        device=CPU,
+        cache_root=tmp_path / "r1",
+        **QUIET,
+    )
+    library = pd.read_csv(dataset / "library.csv")
+    row = library[library.split == "test"].iloc[0]
+    results = search(
+        run,
+        [row.audio_path],
+        dataset / "library.csv",
+        split="test",
+        kits="all",
+        top=3,
+        kind="library",
+        device="cpu",
+        cache_root=tmp_path / "r1",
+        log=lambda *_: None,
+    )
+    table = results[str(row.audio_path)]
+    assert list(table["rank"]) == [1, 2, 3]
+    assert table.clip_id[0] == row.clip_id  # a loop's own audio finds it first
+    assert table.similarity[0] == pytest.approx(1.0, abs=1e-3)
+    assert table.similarity.is_monotonic_decreasing
 
 
 def test_reloaded_model_matches_and_curves_plot(dataset, tmp_path):
